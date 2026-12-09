@@ -11,7 +11,6 @@
   <rule ref="AcquiaPHPMinimal"/>
 
   <!-- Drupal sniffs -->
-  <rule ref="Drupal.Classes.UnusedUseStatement"/>
   <rule ref="Drupal.Commenting.InlineComment"/>
 
   <!-- SlevomatCodingStandard sniffs -->
@@ -50,6 +49,10 @@
   <rule ref="SlevomatCodingStandard.Commenting.UselessFunctionDocComment" />
   <rule ref="SlevomatCodingStandard.Commenting.UselessInheritDocComment" />
   <rule ref="SlevomatCodingStandard.Namespaces.AlphabeticallySortedUses" />
+  <!-- Replaces Drupal.Classes.UnusedUseStatement, which was removed in drupal/coder 9. -->
+  <rule ref="SlevomatCodingStandard.Namespaces.UnusedUses">
+    <type>warning</type>
+  </rule>
   <!-- Stock configuration conflicts with PSR-12, which requires no spaces. -->
   <!-- @see https://www.php-fig.org/psr/psr-12/#3-declare-statements-namespace-and-import-statements -->
   <rule ref="SlevomatCodingStandard.TypeHints.DeclareStrictTypes">
