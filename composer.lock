@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "46d34cdfa6406a4ed37679f4562152f0",
+    "content-hash": "134cbfc03d2b0abbcc5356214e3ecc27",
     "packages": [
         {
             "name": "dealerdirect/phpcodesniffer-composer-installer",
