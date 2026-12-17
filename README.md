@@ -37,8 +37,13 @@ There are four permutations of these guidelines, leading to four rulesets to cho
 1. Add Acquia Coding Standards for PHP to your project via Composer:
 
     ```bash
+    composer config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
     composer require --dev acquia/coding-standards
     ```
+
+    The first command allows the PHP_CodeSniffer installer to register the
+    coding standards during non-interactive Composer installs. Run it in the
+    consuming project, where Composer reads plugin permissions.
 
     If you want to add PHP cross-version compatibility checks, we suggest [PHPCompatibility](https://github.com/PHPCompatibility/PHPCompatibility).
 
