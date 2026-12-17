@@ -6,7 +6,7 @@
     "require-dev": {
         "acquia/coding-standards": "*",
         "brainmaestro/composer-git-hooks": "^2.5",
-        "dealerdirect/phpcodesniffer-composer-installer": "^0.5"
+        "dealerdirect/phpcodesniffer-composer-installer": "^0.5 || ^1.0"
     },
     "extra": {
         "hooks": {
@@ -16,6 +16,11 @@
             "pre-push": "vendor/bin/phpcs"
         },
         "phpcodesniffer-search-depth": 4
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
     },
     "scripts": {
         "phpcs": "phpcs"

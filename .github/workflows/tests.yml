@@ -15,7 +15,12 @@ jobs:
       fail-fast: false
       matrix:
         php: ['8.4', '8.5']
-    name: PHP ${{ matrix.php }}
+        command: [install]
+        include:
+          - php: '8.5'
+            command: update
+            suffix: ' (latest dependencies)'
+    name: PHP ${{ matrix.php }}${{ matrix.suffix }}
     steps:
       - uses: actions/checkout@v7
 
@@ -26,7 +31,20 @@ jobs:
           coverage: none
 
       - name: Install dependencies
-        run: composer install --no-interaction --no-progress
+        run: |
+          composer ${{ matrix.command }} --no-interaction --no-progress
+          composer check-platform-reqs
 
       - name: Run tests
         run: composer test
+
+      - name: Verify the example registers the local standards
+        if: matrix.command == 'update'
+        working-directory: example
+        run: |
+          # Exclude the root vendor directory so the example must register its own dependencies.
+          mkdir "$RUNNER_TEMP/standards"
+          cp -R ../composer.json ../src "$RUNNER_TEMP/standards/"
+          composer config repositories.local path "$RUNNER_TEMP/standards"
+          composer require --dev 'acquia/coding-standards:*@dev' --no-interaction --no-progress
+          vendor/bin/phpcs --standard=AcquiaPHPStrict ../tests/fixtures/AcquiaPHPStrict/pass.php
