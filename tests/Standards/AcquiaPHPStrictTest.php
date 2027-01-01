@@ -52,7 +52,7 @@ final class AcquiaPHPStrictTest extends AbstractRulesetTestCase
             // Regression: rule was omitted from the v3 rewrite, re-added in PR #74.
             'unused use statement' => [
                 'fail-unused-use.php',
-                'Drupal.Classes.UnusedUseStatement.UnusedUse',
+                'SlevomatCodingStandard.Namespaces.UnusedUses.UnusedUse',
             ],
 
             // Regression: deprecated comma-separated array property syntax silently
